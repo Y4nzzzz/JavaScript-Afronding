@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang ="nl">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Future Color</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body> 
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-hal1" class="active">Menghal 1</a></li>
+                    <li><a href="#" id="nav-hal2">Menghal 2</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section id="hal1">
+                <div class="hal-layout">
+
+                    <aside class="sidebar ingredienten">
+                        <div class="bovenkant-ingredienten">
+                            <h3 class="border-bottom">Ingredienten</h3>
+                            <div class="ingredienten-lijst-container">
+                                <ul class="ingredienten-lijst-hal1">
+                                    <!---lijst van ingredienten-->
+                                </ul>
+                            </div>
+                            
+
+                            <form id="ingredient-form" class="hidden">
+                                <label class="padding" for="ingredient-naam">Naam ingredient:</label>
+                                <input type="text" id="ingredient-naam" name="ingredient-naam" required>
+
+                                <label class="padding" for="ingredient-mengtijd">Minimale mengtijd (ms):</label>
+                                <input type="number" id="ingredient-mengtijd" name="ingredient-mengtijd" min="1" max="100000" required>
+
+                                <label class="padding" for="ingredient-mengsnelheid">Meng snelheid (rmp):</label>
+                                <input type="number" id="ingredient-mengsnelheid" name="ingredient-mengsnelheid" min="1" max="100" required>
+
+                                <div>
+                                    <label>
+                                    <input type="radio" name="color-mode" value="rgb" checked>
+                                        RGB
+                                    </label>
+                                    <label>
+                                    <input type="radio" name="color-mode" value="hsl">
+                                        HSL
+                                    </label>
+                                </div>
+
+                                <!-- RGB inputs -->
+                                <div class="padding" id="rgb-inputs">
+                                    R: <input type="number" id="r" min="0" max="255" value="0">
+                                    G: <input type="number" id="g" min="0" max="255" value="0">
+                                    B: <input type="number" id="b" min="0" max="255" value="0">
+                                </div>
+                                    
+                                <!-- HSL inputs -->
+                                <div class="padding" id="hsl-inputs">
+                                    H: <input type="number" id="h" min="0" max="360" value="0">°
+                                    S: <input type="number" id="s" min="0" max="100" value="100">%
+                                    L: <input type="number" id="l" min="0" max="100" value="100">%
+                                </div>
+                                    
+                                <!-- Kleurvoorbeeld -->
+                                <div id="color-preview">
+                                </div>
+        
+
+                                <label class="padding" for="ingredient-structuur">Structuur:</label>
+                                <select id="ingredient-structuur" name="ingredient-structuur" required>
+                                    <option value="korrelig">Korrelig</option>
+                                    <option value="grof-korrelig">Grof korrelig</option>
+                                    <option value="glas">Glas</option>
+                                    <option value="slijmerig">Slijmerig</option>
+                                </select>
+                                    
+                                <button class="button-style" type="submit">Opslaan</button>
+                                <button class="button-style" type="button" id="annuleer-button">Annuleren</button>
+                            </form>
+                        </div>
+                        <div class="onderkant">
+                            <button class="button-style" id="ingredienten-maken">+ Nieuw</button>
+                        </div>
+
+                    </aside>
+                    <div class="gebied">
+                        <section class="werkgebied">
+                            <h3>Werkgebied hal 1</h3>
+                            <div id="kleurentest-grid"></div>
+                              
+                        </section>
+
+                        <section class="gemengde-kleuren">
+                            <h3>Gemengde kleuren</h3>
+                            <ul class="kleuren-lijst">
+                                <!---lijst van kleuren-->
+                            </ul>
+                        </section>
+                
+                        <section class="potten">
+                            <h3 class="no-margin">Potten</h3>
+                            <ul class="potten-lijst">
+                                <!---lijst van potten-->
+                            </ul>
+                            <button class="button-style" id="pot-maken-hal1">+ Aanmaken</button>
+                        </section>
+                    </div>
+                    <aside class="sidebar mengmachines">
+                        <h3 class="border-bottom">machines</h3>
+                        <div class="machine-lijst-container">
+                            <ul class="mengmachines-lijst" id="mengmachines-lijst-hal1">
+                                <!---lijst van machines-->
+                            </ul>
+                        </div>
+                        <form id="machine-form-hal1" class="hidden">
+
+                            <label class="padding" for="machine-mengtijd-hal1">Mengtijd(ms):</label>
+                            <input type="number" id="machine-mengtijd-hal1" name="machine-mengtijd" min="1" max="100000" required>
+
+                            <label for="machine-mengsnelheid-hal1">Meng snelheid(rpm):</label>
+                            <input type="number" id="machine-mengsnelheid-hal1" name="machine-mengsnelheid" min="1" max="100" required>
+
+                            <button class="button-style" type="submit" id="submit-hal1">Opslaan</button>
+                            <button class="button-style" type="button" id="annuleer-button-machine-hal1">Annuleren</button>
+                        </form>
+                        <div class="onderkant">
+                            <button class="button-style" id="machine-maken-hal1">+ Aanmaken</button>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="hal2" class="hidden">
+                <div class="hal-layout">
+                    <aside class="sidebar ingredienten">
+                        <div class="bovenkant-ingredienten">
+                            <h3 class="border-bottom">Ingredienten</h3>
+                            <div class="ingredienten-lijst-container">
+                                <ul class="ingredienten-lijst-hal2">
+                                    <!---lijst van ingredienten-->
+                                </ul>
+                            </div>
+                        </div>
+
+                    </aside>
+                    <div class="gebied">
+                        <section class="werkgebied">
+                            <h3>Werkgebied hal 2</h3>
+                            <div id="kleurentest-grid"></div>
+                              
+                        </section>
+
+                        <section class="gemengde-kleuren">
+                            <h3>Gemengde kleuren</h3>
+                            <ul class="kleuren-lijst">
+                                <!---lijst van kleuren-->
+                            </ul>
+                        </section>
+                
+                        <section class="potten">
+                            <h3 class="no-margin">Potten</h3>
+                            <ul class="potten-lijst">
+                                <!---lijst van potten-->
+                            </ul>
+                            <button class="button-style" id="pot-maken-hal2">+ Aanmaken</button>
+                        </section>
+                    </div>
+                    <aside class="sidebar mengmachines">
+                        <h3 class="border-bottom">machines</h3>
+                        <div class="machine-lijst-container">
+                            <ul class="mengmachines-lijst" id="mengmachines-lijst-hal2">
+                                <!---lijst van machines-->
+                            </ul>
+                        </div>
+                        <form id="machine-form-hal2" class="hidden">
+
+                            <label class="padding" for="machine-mengtijd-hal2">Mengtijd(ms):</label>
+                            <input type="number" id="machine-mengtijd-hal2" name="machine-mengtijd" min="1" max="100000" required>
+
+                            <label class="padding" for="machine-mengsnelheid-hal2">Meng snelheid(rpm):</label>
+                            <input type="number" id="machine-mengsnelheid-hal2" name="machine-mengsnelheid" min="1" max="100" required>
+
+                            <button class="button-style" type="submit" id="submit-hal2">Opslaan</button>
+                            <button class="button-style" type="button" id="annuleer-button-machine-hal2">Annuleren</button>
+                        </form>
+                        <div class="onderkant">
+                        <button class="button-style" id="machine-maken-hal2">+ Aanmaken</button>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+        </main>
+        <footer>
+            <div id="weer-info-container">
+                <h2>Weer</h2>
+                <div id="weer-info">Laden</div>
+
+                <label for="locatie-input">Locatie:</label>
+                <input type="text" id="locatie-input" value="Culemborg">
+
+                <button class="button-style" id="update-locatie-button">Update locatie</button>
+                <p id="weer-effecten"></p>
+            </div>
+        </footer>
+        <!-- Classes -->
+        <script src='js/classes/kleurkiezer.js'></script>
+        <script src='js/classes/ingredientFormulier.js'></script>
+        <script src='js/classes/potBeheerder.js'></script>
+        <script src='js/classes/halNavigator.js'></script>
+        <script src='js/classes/machineBeheerder.js'></script>
+        <script src='js/classes/gemengdeKleur.js'></script>
+        <script src='js/classes/kleurentestGrid.js'></script>
+        <script src='js/classes/weerMengtijdBeheerder.js'></script>
+        
+        <!-- Utilities -->
+        <script src='js/utils/mengFuncties.js'></script>
+        
+        <!-- Main initialization -->
+        <script src='js/main.js'></script>
+    </body>

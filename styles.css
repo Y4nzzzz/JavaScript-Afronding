@@ -1,0 +1,464 @@
+body,html{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+
+nav {
+    background-color: rgb(209, 169, 242);
+    min-height: 40%;
+    padding: 2px;
+    margin-bottom: 30px;
+    height: 40px;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 5px;
+    margin: 0;
+    display: flex;
+    justify-content: space-evenly;
+    height: 100%;
+}   
+
+li {
+    padding: 5px;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+
+a:hover {
+    color: rgb(255, 255, 255);
+    background-color: rgb(191, 148, 229);
+    border-radius: 5px;
+    padding: 6px;
+    transition: 0.3s;
+}
+
+.button-style {
+    width: 100%;
+    padding: 5px;
+    margin: 10px 0 5px 0;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: rgb(209, 169, 242);
+    border: 2px solid rgb(180, 130, 223);
+    color: rgb(255, 255, 255);
+}
+
+.button-style:hover {
+    background-color: rgb(191, 148, 229);
+    border: 2px solid rgb(180, 130, 223);
+    color: rgb(255, 255, 255);
+    transition: 0.3s;
+}
+
+.hal-layout {
+    display: flex;
+    height: 100%;
+}
+
+.sidebar {
+    width: 25%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.ingredienten {
+    background-color: #f3e7fc;
+    border-radius: 15px;
+    border: 2px solid #d4b3f8;
+}
+
+.mengmachines {
+    background-color: #f3e7fc;
+    border-radius: 15px;
+    border: 2px solid #d4b3f8;
+}
+
+.werkgebied {
+    height: 350px;
+    background-color: #fff;
+    padding: 0 10px;
+    overflow-y: auto;
+}
+
+.potten, .gemengde-kleuren {
+    border-top: 2px solid #d4b3f8;
+    padding: 0px 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+.gebied {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.border-bottom {
+    border-bottom: 2px solid rgb(255, 255, 255);
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.potten-lijst, .kleuren-lijst {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 10px;
+    max-width: 100%;
+}
+
+.hidden { 
+    display: none; 
+}
+
+.padding {
+    padding: 5px 0 5px 0;
+}
+
+.no-margin {
+    margin: 5px 0 0 0;
+}
+
+#hsl-inputs {
+    display: none;
+}
+
+.bovenkant-ingredienten {
+    display: flex;
+    flex-grow: flex;
+    flex-direction: column;
+}
+
+.ingredienten-lijst-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start; 
+    width: 100%; 
+}
+
+#ingredient-form.visible {
+    padding: 15px;
+    background-color: #f3e7fc;
+    display: flex;
+    flex-direction: column;
+}
+
+.ingredienten-lijst-hal1, .ingredienten-lijst-hal2 {
+    display: grid;
+    grid-template-columns: repeat(3, auto); 
+    padding: 0;
+    margin: 0;
+    gap: 5px;
+}
+
+.ingredienten-lijst li {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+
+.onderkant {
+    margin-top: auto;
+}
+
+.ingredienten-maken {
+    margin-top: auto;
+}
+
+.ingredient-item {
+    background-color: var(--kleur, #d4b3f8); 
+    color: white;
+    text-shadow: 1px 1px 2px rgb(114, 114, 114);
+    padding: 10px;
+    border-radius: 5px;
+    height: 100px;
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.ingredient-vorm {
+    width: 90px;
+    height: 60px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    border: 2px solid #f3e7fc;
+}
+
+.ingredient-vorm.korrelig {
+    background-image:
+    repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3) 0px,
+    rgba(255, 255, 255, 0.3) 2px,
+    transparent 2px,
+    transparent 4px
+    ),
+    repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.3) 0px,
+    rgba(0, 0, 0, 0.3) 2px,
+    transparent 2px,
+    transparent 4px
+    );
+}
+  
+.ingredient-vorm.grof-korrelig {
+    background-image:
+    radial-gradient(rgba(255, 255, 255, 0.3) 20%, transparent 20%),
+    radial-gradient(rgba(0, 0, 0, 0.3) 20%, transparent 20%);
+    background-size: 10px 10px;
+}
+  
+.ingredient-vorm.glas {
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(2px);
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.3);
+}
+  
+.ingredient-vorm.slijmerig {
+    background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.05)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+    border-radius: 50% 30% 50% 30%;
+}
+
+#color-preview {
+    width: 100px; 
+    height: 40px; 
+    margin-top: 10px; 
+    border: 1px solid #000;
+    border-radius: 5px;
+}
+
+.pot-item {
+    width: 80px;
+    height: 100px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    color: #333;
+}
+
+.pot {
+    width: 70px;
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    align-items: center;
+    padding: 5px;
+    color: white;
+    text-shadow: 1px 1px 2px #555;
+    gap: 3px;
+}
+
+.pot-nummer {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.pot-status {
+    font-size: 12px;
+}
+
+.potten-lijst {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    padding: 10px;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.machine-item {
+    border: 2px solid #c39bee;
+    padding: 15px;
+    background-color: #d4b3f8;
+    color: white;
+    text-shadow: 1px 1px 2px #555;
+    border-radius: 5px;
+    width: 140px;
+    min-height: 180px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative
+}
+
+.mengmachines-lijst {
+    display: grid;
+    grid-template-columns: repeat(2, auto); 
+    padding: 0;
+    margin: 0;
+    gap: 5px;
+}
+
+#machine-form-hal1.visible,
+#machine-form-hal2.visible {
+    padding: 15px;
+    background-color: #f3e7fc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.machine-lijst-container {
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 5px; 
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+  
+.draait {
+    animation: rotate 1s linear infinite;
+}
+
+.gemengd {
+    width: 80px;
+    height: 100px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    color: #333;
+}
+
+footer {
+    background-color: #f3e7fc;
+    border-top: 2px solid #d4b3f8;
+    padding: 30px 0 0 0;
+    margin-top: 40px;
+}
+
+#weer-info-container {
+    max-width: 350px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 15px;
+    border: 2px solid #d4b3f8;
+    box-shadow: 0 2px 8px rgba(180,130,223,0.08);
+    padding: 24px 28px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#weer-info-container h2 {
+    color: rgb(180, 130, 223);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+#weer-info {
+    background: #f3e7fc;
+    border: 1.5px solid #d4b3f8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    min-height: 36px;
+    font-size: 1em;
+    color: #3d2461;
+    transition: background 0.3s;
+}
+
+#weer-info-container label {
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #7c4dba;
+}
+
+#locatie-input {
+    border: 1.5px solid #d4b3f8;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 1em;
+    margin-bottom: 12px;
+    background: #f9f6fd;
+    color: #3d2461;
+    transition: border 0.3s;
+}
+
+#locatie-input:focus {
+    border-color: #b482df;
+    outline: none;
+}
+
+#weer-effecten {
+    background: #f3e7fc;
+    border: 1.5px solid #d4b3f8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 14px;
+    color: #3d2461;
+    font-size: 1em;
+    min-height: 32px;
+}
+
+#kleurentest-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 32px);
+    grid-template-rows: repeat(4, 32px);
+    gap: 8px;
+    margin: 24px 0 0 0;
+    justify-content: start;
+}
+
+.kleurentest-vak {
+    width: 32px;
+    height: 32px;
+    background: #f3e7fc;
+    border: 2px solid #d4b3f8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    box-shadow: 0 1px 2px rgba(180,130,223,0.06);
+}
+
+.gemengde-kleur {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 2px solid #d4b3f8;
+    display: inline-block;
+    margin: 0 4px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.gemengde-kleur.selected {
+    outline: 3px solid #b482df;
+    outline-offset: 2px;
+}
